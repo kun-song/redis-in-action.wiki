@@ -7,5 +7,23 @@
 
 查看最大内存：`config get maxmemory`，若 `maxmemory` 为 0 则表示 **不限制** Redis 内存大小，当内存使用量超过物理内存大小时，将发生 `OutOfMemory` 错误，Redis 服务器直接挂掉。
 
+所以生产环境一般需要设置 Redis 的 `maxmemory`，例如使用指令设置 `config set maxmemory 100MB`，也可以在 `redis.conf` 文件中设置。
 
-* 设置最大内存：`config set maxmemory 100MB`
+有了 `maxmemory`，那么当 Redis 内存使用量到达 `maxmemory` 后会发生什么呢？这就要看 Redis 配置的数据淘汰策略是什么了，Redis 一共有 6 种数据淘汰策略：
+
+1. `volatile-lru`
+  * 从设置了过期时间的数据集中，淘汰 **最近最少使用** 的数据
+2. `volatile-ttl`
+  * 从设置了过期时间的数据集中，淘汰 **即将过期** 的数据
+3. `volatile-random`
+  * 从设置了过期时间的数据集中，淘汰 **任意** 数据
+4. `allkeys-lru`
+  * 从所有数据集中，淘汰 **最近最少使用** 的数据
+5. `allkeys-random`
+  * 从所有数据集中，淘汰 **任意** 数据
+6. `no-enviction`
+  * 禁止淘汰
+
+其中 Redis 默认策略为 `no-enviction`，该策略下，若内存到达 `maxmemory`，则直接发生 `OOM` 错误。
+
+所以配置 `maxmemory` 后，还需要配置淘汰策略（比如 `allkeys-lru`），两者配合 Redis 才能正常工作。
