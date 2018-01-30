@@ -21,7 +21,7 @@
   * 从所有 keys 中，淘汰 **最近最少使用** 的数据
 5. `allkeys-random`
   * 从所有 keys 中，淘汰 **任意** 数据
-6. `no-enviction`
+6. `noeviction`
   * 禁止淘汰
 
 其中 Redis 默认策略为 `no-enviction`，该策略下，若内存到达 `maxmemory`，则直接发生 `OOM` 错误。
