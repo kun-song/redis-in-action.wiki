@@ -1,0 +1,1 @@
+Memcached 只有一种数据类型，即字符串，只能存储 `String -> String` 键值对，而 Redis 除基本的 `String` 外，提供了丰富的数据结构。
