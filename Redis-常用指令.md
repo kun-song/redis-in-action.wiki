@@ -26,4 +26,9 @@
 
 其中 Redis 默认策略为 `no-enviction`，该策略下，若内存到达 `maxmemory`，则直接发生 `OOM` 错误。
 
-所以配置 `maxmemory` 后，还需要配置淘汰策略（比如 `allkeys-lru`），两者配合 Redis 才能正常工作。
+所以配置 `maxmemory` 后，还需要配置淘汰策略（比如 `allkeys-lru`），两者配合 Redis 才能正常工作：
+
+```
+1. config set maxmemory xxxxMB
+2. config set maxmemory-policy allkeys-lru
+```
