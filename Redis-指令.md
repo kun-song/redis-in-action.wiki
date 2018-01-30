@@ -32,3 +32,11 @@
 1. config set maxmemory xxxxMB
 2. config set maxmemory-policy allkeys-lru
 ```
+
+**注意**：eviction process 工作过程如下：
+
+1. 客户端执行命令，导致 Redis 中数据增加；
+2. Redis 检查内存使用情况，若超过 `maxmemory`，则按照淘汰策略删除 key；
+3. 循环往复
+
+期间内存使用量 **不断** 超出限制，然后通过淘汰 key 又回到正常状态，这个过程循环往复，不断发生。
