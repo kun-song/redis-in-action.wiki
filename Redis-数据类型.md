@@ -22,7 +22,7 @@ Memcached 只有一种数据类型，即字符串，只能存储 `String -> Stri
 
 1. `Sorted Set` value 中的 k-v 对中，v 只能是 float，而且被称为 `score`，只能使用 float 极大限制了其语义，只能被理解为“分数”（`score`），有了分数，自然也就是有 `order`，`Sorted Set` 是有序集合，而 `score` 则负责排序，仅此而已；
 2. `Hash` value 中的 k-v 对中，v 类型为 String，它可以具备各种语义，使用场景非常灵活，与 `Sorted Set` 完全不同；
-3. `Sorted Set` 本质还是 `Set`，仅仅增加了 *有序* 这个熟悉，`score` 是为实现该属性做出的“牺牲”；
+3. `Sorted Set` 本质还是 `Set`，仅增加了 order 属性，`score` 是为实现该属性做出的“牺牲”；
 
 
 
